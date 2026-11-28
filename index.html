@@ -2,488 +2,847 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barshana S | Data Analytics Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Barshana S - B.Sc. Graduate | Excel, Power BI and Data Analytics Portfolio">
+  <title>Barshana S | Data Analytics Portfolio</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #17324D;
+      --teal: #168C8C;
+      --background: #F7F9FC;
+      --border: #E2E8F0;
+      --text: #334155;
+      --white: #FFFFFF;
+    }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
-html {
-    scroll-behavior: smooth;
-}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
 
-body {
-    font-family: 'Inter', sans-serif;
-    background: #ffffff;
-    color: #243047;
-    line-height: 1.7;
-}
+    a {
+      text-decoration: none;
+    }
 
-.container {
-    width: 88%;
-    max-width: 1100px;
-    margin: auto;
-}
+    .container {
+      width: 90%;
+      max-width: 1120px;
+      margin: auto;
+    }
 
-header {
-    border-bottom: 1px solid #e2e8f0;
-    padding: 20px 0;
-}
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
-
-.logo {
-    font-size: 21px;
-    font-weight: 800;
-    color: #16345c;
-}
-
-nav a {
-    text-decoration: none;
-    color: #475569;
-    margin-left: 20px;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-nav a:hover {
-    color: #2563eb;
-}
-
-.hero {
-    padding: 90px 0 75px;
-}
-
-.hero-label {
-    color: #2563eb;
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.hero h1 {
-    font-size: clamp(36px, 6vw, 58px);
-    color: #16345c;
-    line-height: 1.2;
-    margin: 15px 0;
-}
-
-.hero h2 {
-    font-size: 23px;
-    color: #475569;
-    font-weight: 600;
-}
-
-.hero p {
-    max-width: 680px;
-    color: #64748b;
-    margin: 20px 0;
-}
-
-.button {
-    display: inline-block;
-    padding: 11px 20px;
-    background: #16345c;
-    color: white;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    margin: 8px 8px 0 0;
-}
-
-.button.secondary {
-    background: white;
-    color: #16345c;
-    border: 1px solid #cbd5e1;
-}
-
-section {
-    padding: 65px 0;
-}
-
-.section-title {
-    font-size: 29px;
-    color: #16345c;
-    margin-bottom: 12px;
-}
-
-.section-intro {
-    color: #64748b;
-    margin-bottom: 30px;
-}
-
-.about-text {
-    max-width: 800px;
-    color: #526176;
-}
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 18px;
-}
-
-.skill-card, .project-card, .cert-card {
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 22px;
-    background: #ffffff;
-}
-
-.skill-card h3, .project-card h3 {
-    color: #16345c;
-    margin-bottom: 10px;
-}
-
-.skill-card p, .project-card p, .cert-card p {
-    color: #64748b;
-    font-size: 14px;
-}
-
-.badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 15px 0;
-}
-
-.badge {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 5px;
-    background: #f1f5f9;
-}
-
-.excel { color: #217346; background: #eaf5ee; }
-.powerbi { color: #927600; background: #fff8d9; }
-.sql { color: #00758f; background: #e5f5f8; }
-.tableau { color: #1f4e79; background: #eaf1f8; }
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
-}
-
-.project-card {
-    display: flex;
-    flex-direction: column;
-}
-
-.project-card ul {
-    padding-left: 20px;
-    margin: 12px 0;
-    color: #526176;
-    font-size: 14px;
-}
-
-.project-card li {
-    margin-bottom: 6px;
-}
-
-.project-card .badges {
-    margin-top: auto;
-}
-
-.project-note {
-    font-size: 12px;
-    color: #64748b;
-    margin-top: 12px;
-}
-
-.cert-list {
-    display: grid;
-    gap: 14px;
-}
-
-.contact {
-    background: #f8fafc;
-}
-
-.contact a {
-    color: #1d4ed8;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.contact p {
-    margin: 8px 0;
-    color: #526176;
-}
-
-footer {
-    text-align: center;
-    padding: 22px;
-    color: #64748b;
-    font-size: 13px;
-    border-top: 1px solid #e2e8f0;
-}
-
-@media (max-width: 650px) {
     nav {
-        align-items: flex-start;
-        flex-direction: column;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    nav a {
-        margin: 0 12px 0 0;
+    .logo {
+      color: var(--navy);
+      font-size: 22px;
+      font-weight: 800;
     }
 
-    .hero {
-        padding: 60px 0;
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
     }
 
     section {
-        padding: 45px 0;
+      padding: 75px 0;
+      scroll-margin-top: 75px;
     }
-}
-</style>
+
+    .hero {
+      background: var(--white);
+      padding: 105px 0;
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    h1 {
+      color: var(--navy);
+      font-size: clamp(38px, 6vw, 58px);
+      line-height: 1.15;
+      margin: 14px 0;
+    }
+
+    .hero h2 {
+      color: var(--teal);
+      font-size: 25px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      font-size: 17px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--navy);
+      color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .section-title {
+      color: var(--navy);
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .about-card,
+    .skill-card,
+    .project-card,
+    .cert-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px;
+    }
+
+    .about-card p + p {
+      margin-top: 14px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card h3,
+    .project-card h3,
+    .cert-card h3 {
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .skill-card ul {
+      padding-left: 20px;
+    }
+
+    .skill-card li {
+      margin: 5px 0;
+    }
+
+    .skill-note {
+      font-size: 13px;
+      color: #64748B;
+      margin-top: 12px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .project-image {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #EEF2F6;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-content {
+      padding: 23px;
+    }
+
+    .project-content p {
+      margin-bottom: 12px;
+    }
+
+    .project-content h4 {
+      color: var(--navy);
+      margin: 16px 0 5px;
+    }
+
+    .project-content ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #E8F3F3;
+      color: #126D6D;
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 3px 3px 8px 0;
+    }
+
+    .dataset-note {
+      color: #64748B;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 18px;
+    }
+
+    .project-links a,
+    .text-link {
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .project-links a:hover,
+    .text-link:hover {
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .cert-card p {
+      font-size: 14px;
+    }
+
+    .contact-section {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .contact-section .section-title {
+      color: var(--white);
+    }
+
+    .contact-section .section-intro {
+      color: #DCE6EF;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .contact-links a {
+      color: var(--white);
+      border: 1px solid #8CA5B8;
+      border-radius: 7px;
+      padding: 11px 18px;
+      font-weight: 600;
+    }
+
+    .contact-links a:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    footer {
+      background: #102538;
+      color: #CBD5E1;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        padding: 15px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .skills-grid,
+      .projects-grid,
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 27px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
+  <header>
     <div class="container">
-        <nav>
-            <div class="logo">Barshana S</div>
-            <div>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#certifications">Certifications</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </nav>
+      <nav>
+        <a href="#home" class="logo">Barshana S.</a>
+
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
     </div>
-</header>
+  </header>
 
-<main>
+  <main>
 
-<div class="container">
-    <div class="hero">
-        <div class="hero-label">Data Analytics Portfolio</div>
-        <h1>Hi, I'm Barshana S</h1>
-        <h2>Aspiring Data Analyst | Excel & Power BI</h2>
-        <p>
-            I am a Botany graduate building my skills in data analytics.
-            I enjoy working with data, creating reports, developing dashboards,
-            and finding meaningful insights through data.
-        </p>
-        <a class="button" href="#projects">View My Projects</a>
-        <a class="button secondary"
-           href="https://www.linkedin.com/in/barshana-s-87aa4841b"
-           target="_blank">LinkedIn Profile</a>
-    </div>
-</div>
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">Welcome to my portfolio</p>
 
-<section id="about">
-    <div class="container">
+          <h1>Barshana S.</h1>
+
+          <h2>B.Sc. Graduate</h2>
+
+          <p>
+            Aspiring Data Analyst with hands-on project experience in
+            Microsoft Excel and Power BI. Interested in data analysis,
+            reporting, dashboard development and continuous learning.
+          </p>
+
+          <div class="buttons">
+            <a class="btn btn-primary" href="Resume.pdf" target="_blank">
+              Download My Resume
+            </a>
+
+            <a class="btn btn-outline"
+               href="https://github.com/BarshanaS" target="_blank">
+              GitHub
+            </a>
+
+            <a class="btn btn-outline"
+               href="https://www.linkedin.com/in/barshana-s-87aa4841b/"
+               target="_blank">
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
         <h2 class="section-title">About Me</h2>
-        <p class="about-text">
-            I am a B.Sc. Botany graduate with an interest in data analytics
-            and reporting. I have developed practical skills in Microsoft Excel
-            and Power BI through structured learning and hands-on projects.
-            I am currently strengthening my knowledge of SQL and exploring
-            additional data analytics tools. My goal is to use data to support
-            clear reporting and better business decisions.
-        </p>
-    </div>
-</section>
 
-<section id="skills">
-    <div class="container">
+        <div class="about-card">
+          <p>
+            I am a B.Sc. Botany graduate from St. Mary's College
+            (Autonomous), Thoothukudi, with an interest in data analytics
+            and technology.
+          </p>
+
+          <p>
+            I started learning data analytics through online resources
+            and practical exercises. I have developed projects using
+            Microsoft Excel and Power BI to strengthen my understanding
+            of data cleaning, analysis, reporting and visualization.
+          </p>
+
+          <p>
+            I enjoy learning new tools, solving problems and improving
+            my technical skills through continuous practice.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
         <h2 class="section-title">Technical Skills</h2>
+
         <p class="section-intro">
-            Tools and technologies I am learning and practising.
+          Tools and concepts I have learned and practiced through
+          coursework and personal projects.
         </p>
 
         <div class="skills-grid">
-            <div class="skill-card">
-                <h3>Microsoft Excel</h3>
-                <p>Practical experience with formulas, lookups, Pivot Tables,
-                data cleaning, charts and dashboards.</p>
-                <div class="badges">
-                    <span class="badge excel">Excel</span>
-                </div>
-            </div>
 
-            <div class="skill-card">
-                <h3>Power BI</h3>
-                <p>Learning Power Query, data modelling, DAX measures,
-                visualizations and interactive dashboards.</p>
-                <div class="badges">
-                    <span class="badge powerbi">Power BI</span>
-                </div>
-            </div>
+          <div class="skill-card">
+            <h3>Microsoft Excel</h3>
+            <ul>
+              <li>Data Cleaning and Formatting</li>
+              <li>Formulas and Functions</li>
+              <li>Lookup Functions</li>
+              <li>Pivot Tables and Charts</li>
+              <li>Conditional Formatting</li>
+              <li>Interactive Dashboards</li>
+            </ul>
+          </div>
 
-            <div class="skill-card">
-                <h3>SQL</h3>
-                <p>Building knowledge of SQL fundamentals and database queries.</p>
-                <div class="badges">
-                    <span class="badge sql">SQL</span>
-                </div>
-            </div>
+          <div class="skill-card">
+            <h3>Power BI</h3>
+            <ul>
+              <li>Power Query</li>
+              <li>Data Modeling</li>
+              <li>DAX Fundamentals</li>
+              <li>Measures and Calculated Columns</li>
+              <li>Visualizations and KPIs</li>
+              <li>Filters and Slicers</li>
+            </ul>
+          </div>
 
-            <div class="skill-card">
-                <h3>Tableau</h3>
-                <p>Exploring data visualization and dashboard development.</p>
-                <div class="badges">
-                    <span class="badge tableau">Tableau</span>
-                </div>
-            </div>
+          <div class="skill-card">
+            <h3>SQL</h3>
+            <ul>
+              <li>SQL Fundamentals</li>
+              <li>SELECT Queries</li>
+              <li>Filtering and Sorting</li>
+              <li>Aggregate Functions</li>
+              <li>Basic Data Retrieval</li>
+            </ul>
+            <p class="skill-note">Currently learning and practicing.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Other Tools</h3>
+            <ul>
+              <li>Microsoft Word</li>
+              <li>Microsoft PowerPoint</li>
+              <li>Microsoft Office</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <h3>Currently Exploring</h3>
+            <ul>
+              <li>Python Fundamentals</li>
+              <li>Tableau</li>
+              <li>Data Analysis Concepts</li>
+            </ul>
+            <p class="skill-note">Introductory learning stage.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Core Strengths</h3>
+            <ul>
+              <li>Quick Learning</li>
+              <li>Problem Solving</li>
+              <li>Adaptability</li>
+              <li>Self-Motivation</li>
+              <li>Attention to Detail</li>
+            </ul>
+          </div>
+
         </div>
-    </div>
-</section>
+      </div>
+    </section>
 
-<section id="projects">
-    <div class="container">
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
         <h2 class="section-title">Featured Projects</h2>
+
         <p class="section-intro">
-            Selected hands-on projects using Excel and Power BI.
+          Practical projects created to apply my learning in data
+          cleaning, analysis, reporting and dashboard development.
+          All projects use practice or sample datasets.
         </p>
 
         <div class="projects-grid">
 
-            <div class="project-card">
-                <h3>Superstore Analytics Dashboard</h3>
-                <p>Excel-based analysis of Superstore data to explore
-                business performance and present key information.</p>
-                <ul>
-                    <li>Organized and analysed the dataset.</li>
-                    <li>Used Excel analysis and reporting features.</li>
-                    <li>Created a dashboard to present insights.</li>
-                </ul>
-                <div class="badges">
-                    <span class="badge excel">Microsoft Excel</span>
-                </div>
-            </div>
+          <!-- PROJECT 1 -->
+          <article class="project-card">
+            <img class="project-image"
+                 src="superstore-dashboard.jpeg"
+                 alt="Superstore Sales and Profit Analysis Excel Dashboard">
 
-            <div class="project-card">
-                <h3>Employee Performance & Sales Analysis</h3>
-                <p>Excel dashboard developed using 180 employee records
-                to analyse performance and sales information.</p>
-                <ul>
-                    <li>Used formulas, lookup functions and Pivot Tables.</li>
-                    <li>Applied data validation and conditional formatting.</li>
-                    <li>Created KPI summaries and interactive slicers.</li>
-                </ul>
-                <div class="badges">
-                    <span class="badge excel">Microsoft Excel</span>
-                </div>
-            </div>
+            <div class="project-content">
+              <h3>Superstore Sales &amp; Profit Analysis</h3>
 
-            <div class="project-card">
-                <h3>Healthcare Claims & Operations Analytics</h3>
-                <p>Analysis of a 20,000-row practice dataset to summarize
-                healthcare claims and processing performance.</p>
-                <ul>
-                    <li>Analysed billed, approved and denied amounts.</li>
-                    <li>Calculated approval and denial rates.</li>
-                    <li>Reviewed average claim processing time.</li>
-                </ul>
-                <div class="badges">
-                    <span class="badge excel">Microsoft Excel</span>
-                </div>
-                <p class="project-note">
-                    Note: This project uses a practice dataset and does not
-                    represent actual patient or insurance company records.
-                </p>
-                <p class="project-note">
-                    <a href="https://github.com/BarshanaS/Healthcare-Claims-Operations-Analytics"
-                       target="_blank">View GitHub Project</a>
-                </p>
-            </div>
+              <p>
+                An Excel analytics project focused on exploring
+                superstore sales and profitability data through
+                analysis and dashboard reporting.
+              </p>
 
-            <div class="project-card">
-                <h3>Sales Performance & Profitability Analysis</h3>
-                <p>Power BI dashboard project exploring sales,
-                customer, segment and profitability performance.</p>
-                <ul>
-                    <li>Cleaned and prepared data using Power Query.</li>
-                    <li>Created data relationships and DAX measures.</li>
-                    <li>Built report pages with KPIs, charts and slicers.</li>
-                </ul>
-                <div class="badges">
-                    <span class="badge powerbi">Power BI</span>
-                </div>
+              <h4>Why I Chose This Project</h4>
+              <p>
+                To practice Excel-based data analysis and understand
+                how business data can be presented through dashboards.
+              </p>
+
+              <h4>Tools Used</h4>
+              <span class="tag">Microsoft Excel</span>
+              <span class="tag">Pivot Tables</span>
+              <span class="tag">Charts</span>
+
+              <h4>Project Focus</h4>
+              <ul>
+                <li>Sales and profit analysis</li>
+                <li>Data organization and reporting</li>
+                <li>Dashboard visualization</li>
+              </ul>
+
+              <p class="dataset-note">Practice Dataset – Not real company data.</p>
+
+              <div class="project-links">
+                <a href="https://github.com/BarshanaS/Superstore-Sales-profit-analysis"
+                   target="_blank">GitHub Repository ↗</a>
+              </div>
             </div>
+          </article>
+
+          <!-- PROJECT 2 -->
+          <article class="project-card">
+            <img class="project-image"
+                 src="employee-dashboard.jpeg"
+                 alt="Employee Performance and Sales Analysis Excel Dashboard">
+
+            <div class="project-content">
+              <h3>Employee Performance &amp; Sales Analysis</h3>
+
+              <p>
+                An Excel dashboard project analyzing employee performance,
+                sales achievement, attendance, orders and ratings using
+                a dataset of 180 employee records.
+              </p>
+
+              <h4>Why I Chose This Project</h4>
+              <p>
+                To practice performance tracking and understand how
+                Excel can support employee and sales reporting.
+              </p>
+
+              <h4>Tools Used</h4>
+              <span class="tag">Microsoft Excel</span>
+              <span class="tag">Formulas</span>
+              <span class="tag">Pivot Tables</span>
+              <span class="tag">Slicers</span>
+
+              <h4>Analysis Process</h4>
+              <ul>
+                <li>Data validation and conditional formatting</li>
+                <li>SUM, AVERAGE, SUMIF, COUNTIF and lookup functions</li>
+                <li>Pivot Tables, KPIs and interactive slicers</li>
+              </ul>
+
+              <h4>Key Features</h4>
+              <p>
+                Total sales, total orders, average rating,
+                target achievement and employee performance analysis.
+              </p>
+
+              <p class="dataset-note">Practice Dataset – Not real company data.</p>
+
+              <div class="project-links">
+                <a href="https://github.com/BarshanaS/Employee-performance-dashboard"
+                   target="_blank">GitHub Repository ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3 -->
+          <article class="project-card">
+            <img class="project-image"
+                 src="healthcare-dashboard.jpeg"
+                 alt="Healthcare Claims and Operations Excel Dashboard">
+
+            <div class="project-content">
+              <h3>Healthcare Claims &amp; Operations Analytics</h3>
+
+              <p>
+                An Excel-based healthcare analytics project using
+                20,000 practice records to explore claims, billing,
+                approvals, denials and processing time.
+              </p>
+
+              <h4>Why I Chose This Project</h4>
+              <p>
+                To understand how data analysis can help summarize
+                healthcare claims and operational performance.
+              </p>
+
+              <h4>Tools Used</h4>
+              <span class="tag">Microsoft Excel</span>
+              <span class="tag">Data Analysis</span>
+              <span class="tag">Dashboard</span>
+
+              <h4>Key Results</h4>
+              <ul>
+                <li>Total billed amount: ₹7,95,94,782</li>
+                <li>Total approved amount: ₹4,86,93,476</li>
+                <li>Total denied amount: ₹1,06,00,622</li>
+                <li>Approval rate: 72%</li>
+                <li>Denial rate: 18%</li>
+                <li>Average processing time: 4.5 days</li>
+              </ul>
+
+              <p class="dataset-note">
+                Practice Dataset – Figures are based on sample data,
+                not actual healthcare organization records.
+              </p>
+
+              <div class="project-links">
+                <a href="https://github.com/BarshanaS/Healthcare-Claims-Operations-Analytics"
+                   target="_blank">GitHub Repository ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4 -->
+          <article class="project-card">
+            <img class="project-image"
+                 src="powerbi-dashboard.png"
+                 alt="Sales Performance and Profitability Power BI Dashboard">
+
+            <div class="project-content">
+              <h3>Sales Performance &amp; Profitability Analysis</h3>
+
+              <p>
+                A Power BI dashboard project created to analyze sales,
+                profit, customer performance, sales trends and
+                profitability through interactive reports.
+              </p>
+
+              <h4>Why I Chose This Project</h4>
+              <p>
+                After practicing Excel dashboards, I chose Power BI
+                to develop my skills in interactive visualization
+                and business reporting.
+              </p>
+
+              <h4>Tools Used</h4>
+              <span class="tag">Power BI</span>
+              <span class="tag">Power Query</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Data Modeling</span>
+
+              <h4>Analysis Process</h4>
+              <ul>
+                <li>Data cleaning and transformation using Power Query</li>
+                <li>Data modeling and table relationships</li>
+                <li>DAX measures and calculated columns</li>
+                <li>KPIs, charts, slicers and drill-through</li>
+              </ul>
+
+              <h4>Report Pages</h4>
+              <p>
+                Sales Performance, Sales Trend, Customer Analysis,
+                Profit &amp; Revenue, Segment and Profitability.
+              </p>
+
+              <p class="dataset-note">Practice Dataset – Not real company data.</p>
+
+              <div class="project-links">
+                <a href="https://github.com/BarshanaS/Sales-Performance-Profitability-Dashboard"
+                   target="_blank">GitHub Repository ↗</a>
+
+                <a href="PowerBI_Report.pdf" target="_blank">
+                  View Full Power BI Report (PDF) ↗
+                </a>
+              </div>
+            </div>
+          </article>
 
         </div>
-    </div>
-</section>
+      </div>
+    </section>
 
-<section id="certifications">
-    <div class="container">
-        <h2 class="section-title">Certifications & Training</h2>
-        <div class="cert-list">
-            <div class="cert-card">
-                <h3>Business Analytics with Excel</h3>
-                <p>Simplilearn</p>
-            </div>
-            <div class="cert-card">
-                <h3>Power BI for Beginners</h3>
-                <p>Simplilearn</p>
-            </div>
-            <div class="cert-card">
-                <h3>30-Day Data Analytics Masterclass</h3>
-                <p>Novitech</p>
-            </div>
-            <div class="cert-card">
-                <h3>Plant Propagation Techniques</h3>
-                <p>ICAR-SCAD KVK Vagaikulam | 40-hour training | August 2024</p>
-            </div>
-            <div class="cert-card">
-                <h3>MS Office</h3>
-                <p>St. Mary's College (Autonomous) | Grade A</p>
-            </div>
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+      <div class="container">
+        <h2 class="section-title">Certifications &amp; Learning</h2>
+
+        <p class="section-intro">
+          Courses and learning programs completed to build my
+          foundation in data analytics and business intelligence.
+        </p>
+
+        <div class="cert-grid">
+
+          <div class="cert-card">
+            <h3>30-Day Data Analytics Masterclass</h3>
+            <p>Novitech</p>
+            <p>
+              Learning exposure to Excel, Power BI, SQL, Python,
+              Tableau and data analytics fundamentals.
+            </p>
+          </div>
+
+          <div class="cert-card">
+            <h3>Business Analytics with Excel</h3>
+            <p>Simplilearn</p>
+            <p>
+              Excel sorting, filtering, formulas, Pivot Tables,
+              charts and data visualization.
+            </p>
+          </div>
+
+          <div class="cert-card">
+            <h3>Power BI Masterclass</h3>
+            <p>Novitech</p>
+            <p>
+              Power Query, DAX fundamentals and dashboard creation.
+            </p>
+          </div>
+
+          <div class="cert-card">
+            <h3>Power BI for Beginners</h3>
+            <p>Simplilearn</p>
+            <p>Introduction to Power BI and data visualization.</p>
+          </div>
+
+          <div class="cert-card">
+            <h3>Microsoft Office Certificate</h3>
+            <p>St. Mary's College (Autonomous)</p>
+            <p>Grade A | 2024–2025</p>
+          </div>
+
         </div>
-    </div>
-</section>
+      </div>
+    </section>
 
-<section id="contact" class="contact">
-    <div class="container">
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="container">
         <h2 class="section-title">Contact Me</h2>
-        <p>I'm open to entry-level opportunities in data analytics,
-        reporting and MIS.</p>
 
-        <p>Email: Add your email address</p>
-        <p>Mobile: Add your mobile number</p>
-        <p>
-            LinkedIn:
-            <a href="https://www.linkedin.com/in/barshana-s-87aa4841b"
-               target="_blank">View LinkedIn</a>
+        <p class="section-intro">
+          I am open to entry-level opportunities in data analytics,
+          MIS, reporting and business operations. Feel free to
+          connect with me.
         </p>
-        <p>
-            GitHub:
-            <a href="https://github.com/BarshanaS"
-               target="_blank">View GitHub</a>
-        </p>
-    </div>
-</section>
 
-</main>
+        <div class="contact-links">
+          <a href="mailto:barshana46@gmail.com">
+            Email Me
+          </a>
 
-<footer>
-    © 2026 Barshana S | Data Analytics Portfolio
-</footer>
+          <a href="https://www.linkedin.com/in/barshana-s-87aa4841b/"
+             target="_blank">
+            LinkedIn
+          </a>
+
+          <a href="https://github.com/BarshanaS"
+             target="_blank">
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Barshana S. | Personal Portfolio</p>
+    <p>Designed and developed with continuous learning.</p>
+  </footer>
 
 </body>
 </html>
